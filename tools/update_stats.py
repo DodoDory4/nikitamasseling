@@ -16,7 +16,9 @@ def get(url):
     return urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
 
 def instagram():
-    t = get("https://www.instagram.com/nikitamasseling/")
+    # curl krijgt van Instagram de pagina mét volgers in de metadata; urllib niet
+    t = subprocess.run(["curl", "-s", "-m", "20", "-A", UA, "-H", "Accept-Language: en-US",
+                        "https://www.instagram.com/nikitamasseling/"], capture_output=True, text=True).stdout
     m = re.search(r'og:description" content="([\d,.]+[KM]?) Followers', html.unescape(t))
     if not m or m.group(1)[-1] in "KM":
         return None
