@@ -32,7 +32,7 @@ window.SITE = {
   /* --- 5. Statistieken voor de mediakit --------------------- */
   stats: {
     date:      { nl: "17 dec 2026", en: "17 Dec 2026" },
-    followers: { nl: "6K",          en: "6K" },
+    followers: { nl: "5,9K",        en: "5.9K" },
     likes:     { nl: "47,3K",       en: "47.3K" },
     igFollowers: { nl: "7,1K",      en: "7.1K" },
     topViews:  { nl: "281K",        en: "281K" }

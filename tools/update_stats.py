@@ -34,7 +34,8 @@ def full(n):   # 5967 -> nl "5.967", en "5,967"
     return {"nl": f"{n:,}".replace(",", "."), "en": f"{n:,}"}
 
 def short(n):  # 7114 -> nl "7,1K", en "7.1K"
-    v = f"{n/1000:.1f}".rstrip("0").rstrip(".") + "K" if n >= 1000 else str(n)
+    # naar beneden afgerond (5.967 -> 5,9K), zodat we nooit meer claimen dan er is
+    v = (f"{n // 100 / 10:.1f}K" if n < 100000 else f"{n // 1000}K") if n >= 1000 else str(n)
     return {"nl": v.replace(".", ","), "en": v}
 
 def main():
