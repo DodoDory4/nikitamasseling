@@ -47,7 +47,7 @@ def main():
         print("instagram mislukt:", e, file=sys.stderr)
     try:
         f, likes = tiktok()
-        if f: new["followers"] = full(f)
+        if f: new["followers"] = short(f)
         if likes: new["likes"] = short(likes)
     except Exception as e:
         print("tiktok mislukt:", e, file=sys.stderr)
