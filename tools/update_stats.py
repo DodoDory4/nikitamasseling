@@ -16,10 +16,10 @@ def get(url):
     return urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
 
 def instagram():
-    # curl krijgt van Instagram de pagina mét volgers in de metadata; urllib niet
-    t = subprocess.run(["curl", "-s", "-m", "20", "-A", UA, "-H", "Accept-Language: en-US",
+    # Instagram geeft de volgers betrouwbaar aan link-previews (de user-agent van Facebook)
+    t = subprocess.run(["curl", "-s", "-m", "20", "-A", "facebookexternalhit/1.1",
                         "https://www.instagram.com/nikitamasseling/"], capture_output=True, text=True).stdout
-    m = re.search(r'og:description" content="([\d,.]+[KM]?) Followers', html.unescape(t))
+    m = re.search(r'content="([\d,.]+[KM]?) Followers', html.unescape(t))
     if not m or m.group(1)[-1] in "KM":
         return None
     return int(m.group(1).replace(",", "").replace(".", ""))
