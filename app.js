@@ -47,6 +47,15 @@
   });
   setLang(root.lang === "en" ? "en" : "nl");
 
+  /* --- Actuele cijfers uit stats.json (wordt elke 6 uur bijgewerkt) */
+  if (window.fetch) fetch("stats.json?" + Date.now()).then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (live) {
+      if (!live) return;
+      S.stats = S.stats || {};
+      for (var k in live) S.stats[k] = live[k];
+      setLang(root.lang === "en" ? "en" : "nl");
+    }).catch(function () {});
+
   /* --- TikTok: laadt pas na een klik (officiële TikTok-player) */
   var vlist = doc.getElementById("video-list");
   (S.videos || []).forEach(function (v, i) {
